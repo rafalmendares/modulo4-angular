@@ -1,0 +1,17 @@
+.contadores {
+  margin: 25px auto;
+  padding: 20px;
+  max-width: 400px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.contadores h3 {
+  color: #1e293b;
+}
+
+.contadores p {
+  color: #334155;
+  margin: 12px 0;
+}

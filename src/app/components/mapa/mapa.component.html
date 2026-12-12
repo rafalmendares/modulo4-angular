@@ -1,0 +1,29 @@
+
+<section class="mapa-seccion">
+  <h2>Mapa interactivo de Tegucigalpa</h2>
+  <p>Haz clic en el marcador para ver información.</p>
+
+  <div class="mapa-contenedor">
+    <mgl-map
+      [style]="'mapbox://styles/mapbox/streets-v12'"
+      [center]="centro"
+      [zoom]="zoom">
+
+      <mgl-marker [lngLat]="centro">
+        <button
+          class="marcador-personalizado"
+          type="button"
+          aria-label="Mostrar información"
+          (click)="alternarMensaje()">
+          📍
+        </button>
+      </mgl-marker>
+
+    </mgl-map>
+  </div>
+
+  <div class="mensaje-marcador" *ngIf="mostrarMensaje">
+    <strong>¡Bienvenido!</strong>
+    <p>Este es nuestro marcador de prueba en Tegucigalpa.</p>
+  </div>
+</section>

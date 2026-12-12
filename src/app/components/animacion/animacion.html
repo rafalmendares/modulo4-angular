@@ -1,0 +1,40 @@
+
+<section class="animacion-seccion">
+  <h2>Animación de Angular</h2>
+  <p>Presiona el botón para cambiar el estado.</p>
+
+  <div class="cuadro" [@cambioEstado]="estado">
+    {{ estado }}
+  </div>
+
+  <button
+    type="button"
+    appRegistroClick
+    data-tracking="boton_animacion"
+    (click)="cambiarEstado()">
+    Cambiar estado
+  </button>
+
+  <button
+    type="button"
+    appRegistroClick
+    data-tracking="boton_prueba">
+    Botón de prueba
+  </button>
+</section>
+
+<section class="contadores">
+  <h3>Contadores de clics</h3>
+
+  <div *ngIf="contadores$ | async as contadores">
+    <p>
+      Botón de animación:
+      <strong>{{ contadores['boton_animacion'] || 0 }}</strong>
+    </p>
+
+    <p>
+      Botón de prueba:
+      <strong>{{ contadores['boton_prueba'] || 0 }}</strong>
+    </p>
+  </div>
+</section>
