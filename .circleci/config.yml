@@ -1,13 +1,47 @@
 
+
 version: 2.1
 
-orbs:
-  cypress: cypress-io/cypress@6
+jobs:
+  build-and-test:
+    docker:
+      - image: cypress/browsers:latest
+
+    steps:
+      - checkout
+
+      - run:
+          name: Instalar dependencias
+          command: npm ci
+
+      - run:
+          name: Configurar token de Mapbox
+          command: |
+            test -n "$MAPBOX_ACCESS_TOKEN"
+            printf "export const MAPBOX_ACCESS_TOKEN = '%s';\n" "$MAPBOX_ACCESS_TOKEN" > src/app/core/mapbox.config.ts
+
+      - run:
+          name: Compilar Angular
+          command: npm run build
+
+      - run:
+          name: Iniciar Angular
+          command: |
+            npm start -- --host 0.0.0.0 > /tmp/angular.log 2>&1 &
+            for i in $(seq 1 60); do
+              if curl -fsS http://localhost:4200 > /dev/null; then
+                echo "Angular está funcionando"
+                break
+              fi
+              sleep 2
+            done
+            curl -fsS http://localhost:4200 > /dev/null
+
+      - run:
+          name: Ejecutar pruebas Cypress
+          command: npx cypress run --browser chrome
 
 workflows:
-  build:
+  angular-and-cypress:
     jobs:
-      - cypress/run:
-          name: pruebas-angular-y-cypress
-          start-command: "npm start"
-          cypress-command: "npx cypress run"
+      - build-and-test
